@@ -1,0 +1,693 @@
+/* Universal box-sizing reset for consistency */
+html {
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+/* Color variables */
+:root {
+  --electric-blue: #0099ff;
+  --deep-blue: #0066cc;
+  --ice-blue: #33ccff;
+  --sky-blue: #66d9ff;
+  --midnight-blue: #001133;
+  --void-black: #000000;
+  --carbon-black: #0a0a0a;
+  --steel-black: #1a1a1a;
+  --shadow-black: #111111;
+  --success-green: #00b894;
+  --warning-orange: #fdcb6e;
+  --error-red: #e17055;
+}
+
+/* Body styles */
+body {
+  background: radial-gradient(ellipse at center, var(--midnight-blue) 0%, var(--void-black) 70%);
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Navigation - UPDATED FOR MOBILE */
+.navigation {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 153, 255, 0.1), rgba(0, 0, 0, 0.8));
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(0, 153, 255, 0.2);
+  border-radius: 50px;
+  padding: 15px 35px;
+  z-index: 1000;
+}
+
+/* Hamburger Menu Button - Hidden by Default */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1001;
+}
+
+.hamburger {
+  display: block;
+  width: 28px;
+  height: 20px;
+  position: relative;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+
+.hamburger span:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hamburger span:nth-child(3) {
+  bottom: 0;
+}
+
+/* Hamburger Animation when Active */
+.menu-toggle.active .hamburger span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.menu-toggle.active .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active .hamburger span:nth-child(3) {
+  bottom: 50%;
+  transform: translateY(50%) rotate(-45deg);
+}
+
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 0;
+  list-style: none;
+  text-align: center;
+  padding: 0;
+}
+
+.nav-menu li {
+  margin: 0;
+}
+
+.nav-menu a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  padding: 10px 18px;
+  border-radius: 25px;
+}
+
+.nav-menu a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--electric-blue), var(--ice-blue));
+  border-radius: 25px;
+  transition: width 0.3s ease;
+  z-index: -1;
+  opacity: 0.2;
+}
+
+.nav-menu a:hover::before {
+  width: 100%;
+}
+
+.nav-menu a:hover {
+  color: white;
+  text-shadow: 0 0 10px var(--ice-blue);
+  transform: translateY(-2px);
+}
+
+.nav-menu a:focus {
+  outline: 2px solid var(--electric-blue);
+  outline-offset: 2px;
+}
+
+/* Hero Container */
+.hero-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 80px;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 900px;
+  text-align: center;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Main title */
+.main-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, 
+    #ffffff 0%, 
+    var(--ice-blue) 25%, 
+    var(--electric-blue) 50%, 
+    var(--deep-blue) 75%, 
+    #ffffff 100%
+  );
+  text-align: center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleReveal 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  position: relative;
+}
+
+@supports not (-webkit-background-clip: text) {
+  .main-title {
+    color: #ffffff;
+  }
+}
+
+@keyframes titleReveal {
+  0% { 
+    opacity: 0; 
+    transform: translateY(40px) scale(0.95);
+    filter: blur(5px);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.main-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--electric-blue), var(--ice-blue));
+  border-radius: 2px;
+  animation: underlineGrow 1s ease-out 1.5s both;
+}
+
+@keyframes underlineGrow {
+  from { width: 0; }
+  to { width: 80px; }
+}
+
+/* Upload Section */
+.upload-section {
+  margin-top: 40px;
+  animation: sectionSlide 1.2s ease-out 0.5s both;
+}
+
+@keyframes sectionSlide {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Form Card */
+.form-card {
+  background: linear-gradient(135deg, rgba(0, 153, 255, 0.1), rgba(0, 0, 0, 0.6));
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(0, 153, 255, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 153, 255, 0.1);
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 153, 255, 0.15);
+}
+
+/* Resume Item Containers */
+.form-card > div {
+  padding: 20px !important;
+  margin: 15px 0 !important;
+  background: linear-gradient(135deg, rgba(0, 153, 255, 0.08), rgba(0, 0, 0, 0.3)) !important;
+  border: 1px solid rgba(0, 153, 255, 0.2) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-card > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 153, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.form-card > div:hover {
+  background: linear-gradient(135deg, rgba(0, 153, 255, 0.15), rgba(0, 0, 0, 0.4)) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 153, 255, 0.2);
+  border-color: rgba(0, 153, 255, 0.4) !important;
+}
+
+.form-card > div:hover::before {
+  left: 100%;
+}
+
+/* Typography in resume items */
+.form-card h3 {
+  color: var(--ice-blue);
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-card h3::before {
+  content: '👤';
+  font-size: 1.2rem;
+}
+
+.form-card p {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-card p:nth-of-type(1)::before { content: '📄'; }
+.form-card p:nth-of-type(2)::before { content: '🔄'; }
+.form-card p:nth-of-type(3)::before { content: '📅'; }
+
+/* Empty state styling */
+.form-card > p {
+  text-align: center;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 25px;
+  padding: 20px;
+  display: block;
+  justify-content: center;
+}
+
+/* Remove icons for empty state paragraph */
+.form-card > p::before {
+  content: none !important;
+}
+
+/* Center the button in empty state */
+.form-card > a.btn-primary {
+  display: flex;
+  margin: 0 auto;
+}
+
+/* Button Styles */
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  position: relative;
+  overflow: hidden;
+  min-width: 160px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--electric-blue), var(--deep-blue));
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--ice-blue), var(--electric-blue));
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, rgba(0, 153, 255, 0.1), rgba(0, 0, 0, 0.6));
+  backdrop-filter: blur(20px);
+  color: white;
+  border: 1px solid rgba(0, 153, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 153, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, rgba(0, 153, 255, 0.2), rgba(0, 0, 0, 0.8));
+  transform: translateY(-3px);
+  border-color: var(--ice-blue);
+  box-shadow: 0 6px 20px rgba(0, 153, 255, 0.3);
+}
+
+.btn-primary:active, .btn-secondary:active {
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus, .btn-secondary:focus {
+  outline: 2px solid var(--electric-blue);
+  outline-offset: 2px;
+}
+
+/* Enhanced Animated background particles */
+.particle-field {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background: var(--electric-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--electric-blue);
+  animation: particleFloat 6s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+  0%, 100% { 
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.3;
+  }
+  25% { 
+    transform: translateY(-50px) translateX(25px) scale(1.2);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateY(-80px) translateX(-15px) scale(0.8);
+    opacity: 0.4;
+  }
+  75% { 
+    transform: translateY(-30px) translateX(35px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+/* TABLET MOBILE RESPONSIVE - 768px and below */
+@media (max-width: 768px) {
+  .navigation {
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    transform: none;
+    width: calc(100% - 30px);
+    padding: 15px 20px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* Show hamburger toggle button */
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+  
+  /* Hide menu by default on tablet/mobile */
+  .nav-menu {
+    position: fixed;
+    top: 80px;
+    left: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, rgba(0, 153, 255, 0.15), rgba(0, 0, 0, 0.95));
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(0, 153, 255, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 10px 40px rgba(0, 153, 255, 0.2);
+  }
+  
+  /* Show menu when active */
+  .nav-menu.active {
+    max-height: 500px;
+    opacity: 1;
+    padding: 20px;
+  }
+  
+  .nav-menu a {
+    display: block;
+    padding: 15px 20px;
+    font-size: 1rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 153, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 5px;
+  }
+  
+  .nav-menu a:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  
+  .nav-menu a:hover {
+    background: rgba(0, 153, 255, 0.1);
+    transform: translateX(5px);
+  }
+  
+  .hero-container {
+    padding: 100px 15px 60px;
+    min-height: 90vh;
+  }
+  
+  .form-card {
+    padding: 30px 20px;
+    backdrop-filter: blur(15px);
+  }
+  
+  .form-card > div {
+    padding: 15px !important;
+    margin: 12px 0 !important;
+  }
+  
+  .main-title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+  }
+  
+  .form-card h3 {
+    font-size: 1.2rem;
+    gap: 8px;
+  }
+  
+  .form-card p {
+    font-size: 0.95rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    margin: 10px 0;
+    padding: 16px;
+    justify-content: center;
+    font-size: 16px;
+  }
+}
+
+/* MOBILE RESPONSIVE - 480px and below */
+@media (max-width: 480px) {
+  .particle-field {
+    display: none;
+  }
+  
+  .navigation {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    width: calc(100% - 20px);
+    padding: 12px 15px;
+    border-radius: 15px;
+  }
+  
+  .menu-toggle {
+    padding: 8px;
+  }
+  
+  .hamburger {
+    width: 24px;
+    height: 18px;
+  }
+  
+  .hamburger span {
+    height: 2.5px;
+  }
+  
+  .nav-menu {
+    top: 65px;
+    left: 10px;
+    right: 10px;
+    padding: 15px;
+    border-radius: 15px;
+  }
+  
+  .nav-menu.active {
+    padding: 15px;
+  }
+  
+  .nav-menu a {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Remove hover effects on mobile */
+  .nav-menu a:hover,
+  .form-card:hover,
+  .form-card > div:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none !important;
+    box-shadow: inherit;
+  }
+  
+  .hero-container {
+    padding: 80px 10px 40px;
+  }
+  
+  .form-card {
+    padding: 25px 15px;
+    margin: 20px 0;
+    border-radius: 15px;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+    margin-bottom: 25px;
+  }
+  
+  .main-title::after {
+    width: 60px;
+  }
+  
+  .form-card > div {
+    padding: 16px !important;
+    margin: 12px 0 !important;
+    border-radius: 10px !important;
+  }
+  
+  .form-card h3 {
+    font-size: 1.1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .form-card p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    margin: 8px 0;
+    padding: 16px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  
+  .upload-section {
+    margin-top: 30px;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

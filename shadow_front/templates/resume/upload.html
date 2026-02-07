@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - ShadowPixel</title>
+    <meta name="description" content="Upload your resume for AI-powered GitHub analysis">
+    <meta name="keywords" content="upload resume, AI analysis, GitHub, ShadowPixel">
+
+    {% load static %}
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/upload.css' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="particle-field"></div>
+    <div class="geometric-bg">
+        <div class="geo-shape"></div>
+        <div class="geo-shape"></div>
+        <div class="geo-shape"></div>
+    </div>
+
+    <!-- Navigation with Mobile Toggle - FIXED -->
+    <nav class="navigation" aria-label="Main navigation">
+        <!-- Hamburger Toggle Button -->
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+        
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+            <li><a href="{% url 'resume:index' %}">Home</a></li>
+            <li><a href="{% url 'resume:upload_resume' %}" class="active">Upload</a></li>
+            <li><a href="{% url 'resume:uploaded_resumes' %}">Resumes</a></li>
+            <li><a href="{% url 'resume:statistics' %}">Stats</a></li>
+            <li><a href="{% url 'resume:help' %}">Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Upload Container -->
+    <div class="upload-container">
+        <div class="upload-content">
+            <h1 class="main-title">Upload Resume</h1>
+            <p class="hero-subtitle">Upload your resume and we'll extract key information and sync with your GitHub profile</p>
+            
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="upload-message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Upload Form -->
+            <form method="post" enctype="multipart/form-data" class="upload-form" autocomplete="off">
+                {% csrf_token %}
+                
+                <!-- GitHub Username Input -->
+                <div class="form-group">
+                    <label for="github" class="input-label">GitHub Username</label>
+                    <input type="text" 
+                           id="github" 
+                           name="github" 
+                           required 
+                           class="github-input"
+                           placeholder="Enter your GitHub username"
+                           pattern="^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$" 
+                           maxlength="39" 
+                           autocomplete="off">
+                    <small class="help-text">Must be a valid GitHub username (1-39 characters)</small>
+                </div>
+
+                <!-- File Upload Section -->
+                <div class="file-upload-section">
+                    <div class="form-group">
+                        <label for="resume" class="input-label">Resume File</label>
+                        <div class="file-drop-zone">
+                            <div class="file-icon">📄</div>
+                            <p>Choose Your Resume File</p>
+                            <input type="file" 
+                                   id="resume" 
+                                   name="resume" 
+                                   accept=".pdf,.docx,.txt" 
+                                   required 
+                                   class="file-upload-input">
+                        </div>
+                        <small class="help-text">Supported formats: PDF, DOCX, TXT (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="upload-submit-btn">
+                    <span>📤 Upload</span>
+                </button>
+
+                <!-- Loading Elements -->
+                <div class="loading-spinner"></div>
+            </form>
+
+            <!-- Supported Formats Info -->
+            <div class="supported-formats">
+                <h4>Supported File Formats</h4>
+                <p>PDF, Microsoft Word (DOCX), and Plain Text (TXT) files are supported. Maximum file size is 5MB.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Enhanced particle generation
+            const particleField = document.querySelector('.particle-field');
+            if (particleField) {
+                for(let i = 0; i < 20; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'particle';
+                    p.style.position = 'fixed';
+                    p.style.top = `${Math.random() * 100}%`;
+                    p.style.left = `${Math.random() * 100}%`;
+                    const size = Math.random() * 6 + 2;
+                    p.style.width = `${size}px`;
+                    p.style.height = `${size}px`;
+                    p.style.background = '#0099ff';
+                    p.style.borderRadius = '50%';
+                    p.style.animationDelay = `${Math.random() * 6}s`;
+                    p.style.animation = 'float 6s ease-in-out infinite';
+                    p.style.zIndex = '-1';
+                    particleField.appendChild(p);
+                }
+            }
+
+            // Mobile Menu Toggle - FIXED
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (menuToggle && navMenu) {
+                // Toggle menu on button click
+                menuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', !isExpanded);
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                    
+                    // Prevent body scroll when menu is open
+                    if (navMenu.classList.contains('active')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = '';
+                    }
+                });
+                
+                // Close menu when clicking on a link
+                const navLinks = navMenu.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        menuToggle.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        document.body.style.overflow = '';
+                    });
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', function(event) {
+                    const isClickInsideMenu = navMenu.contains(event.target);
+                    const isClickOnToggle = menuToggle.contains(event.target);
+                    
+                    if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+                        menuToggle.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+
+            // Form and drag-drop functionality
+            const form = document.querySelector('.upload-form');
+            const submitBtn = document.querySelector('.upload-submit-btn');
+            const spinner = document.querySelector('.loading-spinner');
+            const fileDropZone = document.querySelector('.file-drop-zone');
+            const fileInput = document.querySelector('.file-upload-input');
+
+            if (form && submitBtn) {
+                form.addEventListener('submit', (e) => {
+                    form.classList.add('uploading');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span>⏳ Uploading...</span>';
+                    if (spinner) spinner.style.display = 'block';
+                });
+            }
+
+            if (fileDropZone && fileInput) {
+                fileDropZone.addEventListener('click', () => fileInput.click());
+
+                fileDropZone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    fileDropZone.style.borderColor = '#66ccff';
+                    fileDropZone.style.background = 'rgba(0, 153, 255, 0.1)';
+                });
+
+                fileDropZone.addEventListener('dragleave', () => {
+                    fileDropZone.style.borderColor = 'rgba(0, 153, 255, 0.5)';
+                    fileDropZone.style.background = 'rgba(0, 0, 0, 0.3)';
+                });
+
+                fileDropZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    fileDropZone.style.borderColor = 'rgba(0, 153, 255, 0.5)';
+                    fileDropZone.style.background = 'rgba(0, 0, 0, 0.3)';
+                    
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        fileInput.files = files;
+                        updateFileDisplay(files[0]);
+                    }
+                });
+
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        updateFileDisplay(e.target.files[0]);
+                    }
+                });
+            }
+
+            function updateFileDisplay(file) {
+                if (!fileDropZone) return;
+                const fileIcon = fileDropZone.querySelector('.file-icon');
+                const fileParagraph = fileDropZone.querySelector('p');
+                
+                if (fileParagraph) {
+                    fileParagraph.textContent = `Selected: ${file.name}`;
+                }
+                if (fileIcon) {
+                    fileIcon.textContent = getFileIcon(file.name);
+                }
+            }
+
+            function getFileIcon(filename) {
+                const extension = filename.split('.').pop().toLowerCase();
+                switch(extension) {
+                    case 'pdf': return '📄';
+                    case 'docx': return '📝';
+                    case 'txt': return '📋';
+                    default: return '📄';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
